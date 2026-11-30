@@ -27,7 +27,7 @@ data_3 = np.random.normal(80, 30, 200)
 data_4 = np.random.normal(70, 40, 200)
 data = [data_1, data_2, data_3, data_4]
 
-bp = ax[1, 1].boxplot(data, patch_artist=True, labels=labels, widths=0.25)
+bp = ax[1, 1].boxplot(data, patch_artist=True, tick_labels=labels, widths=0.25)
 for elt, color in zip(bp["boxes"], colors):
     elt.set_facecolor(color)
 for elt in bp["medians"]:
