@@ -1,7 +1,8 @@
 import asyncio
 import time
 
-loop = asyncio.get_event_loop()
+loop = asyncio.new_event_loop()
+asyncio.set_event_loop(loop)
 t0 = time.time()
 
 
@@ -28,3 +29,5 @@ def print_trampoline():
 loop.call_later(3, loop.stop)  # ④
 loop.call_soon(print_trampoline)
 loop.run_forever()
+loop.close()
+asyncio.set_event_loop(None)
