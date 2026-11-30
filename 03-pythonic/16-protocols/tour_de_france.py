@@ -45,7 +45,7 @@ class Collection:
         seuil = df.query("timestamp_diff > 3600")
 
         if seuil.shape[0] == 0:
-            return Trajectoire(self.data)
+            yield Trajectoire(self.data)
         else:
             yield Trajectoire(df.query("timestamp < @seuil.timestamp.min()"))
             yield from Collection(df.query("timestamp >= @seuil.timestamp.min()"))
