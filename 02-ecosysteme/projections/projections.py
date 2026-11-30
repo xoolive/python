@@ -214,7 +214,7 @@ for i, ((_x, _y), city, color) in enumerate(zip(res, villes, colors)):
 
 
 def init():
-    return (*p, *s, *a)
+    return (*p.values(), *s.values(), *a.values())
 
 
 def update(tmax):
@@ -223,7 +223,7 @@ def update(tmax):
         p[i].set_data(t[:tmax, 0], t[:tmax, 1])
         s[i].set_data([t[tmax - 1, 0]], [t[tmax - 1, 1]])
         a[i].set_position((t[tmax - 1, 0], t[tmax - 1, 1]))
-    return (*p, *s, *a)
+    return (*p.values(), *s.values(), *a.values())
 
 
 anim = animation.FuncAnimation(
