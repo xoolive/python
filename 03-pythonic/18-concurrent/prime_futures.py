@@ -21,14 +21,15 @@ def nombre_premier(n: int) -> bool:
     return True
 
 
-start = pd.Timestamp("now")
-with ProcessPoolExecutor(max_workers=4) as executor:
-    futures: Dict[Future, int] = dict()
-    results: Dict[int, bool] = dict()
-    for prime in grands_nombres_premiers:
-        futures[executor.submit(nombre_premier, prime)] = prime
-    for future in as_completed(futures):
-        results[futures[future]] = future.result()
+if __name__ == "__main__":
+    start = pd.Timestamp("now")
+    with ProcessPoolExecutor(max_workers=4) as executor:
+        futures: Dict[Future, int] = dict()
+        results: Dict[int, bool] = dict()
+        for prime in grands_nombres_premiers:
+            futures[executor.submit(nombre_premier, prime)] = prime
+        for future in as_completed(futures):
+            results[futures[future]] = future.result()
 
-duration = pd.Timestamp("now") - start
-print(f"Terminé en {duration}")
+    duration = pd.Timestamp("now") - start
+    print(f"Terminé en {duration}")
