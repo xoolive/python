@@ -20,7 +20,7 @@ births_by_date = births.pivot_table(
     "births", [births.index.month, births.index.day]
 )
 births_by_date.index = [
-    pd.datetime(1988, month, day) for (month, day) in births_by_date.index
+    datetime(1988, month, day) for (month, day) in births_by_date.index
 ]
 
 
