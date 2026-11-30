@@ -24,8 +24,8 @@ for elt, style in zip(
         )
 
         for tick in ax.xaxis.get_major_ticks() + ax.yaxis.get_major_ticks():
-            tick.label.set_fontsize(14)
-            tick.label.set_fontname("Ubuntu")
+            tick.label1.set_fontsize(14)
+            tick.label1.set_fontname("Ubuntu")
 
 fig.savefig("fig16.png", bbox_inches="tight")
 plt.show()

@@ -76,8 +76,8 @@ for ax_ in ax.ravel():
 
     ax_.tick_params(pad=7)
     for tick in ax_.xaxis.get_major_ticks() + ax_.yaxis.get_major_ticks():
-        tick.label.set_fontsize(16)
-        tick.label.set_fontname("Ubuntu")
+        tick.label1.set_fontsize(16)
+        tick.label1.set_fontname("Ubuntu")
 
     ax_.xaxis.set_major_locator(plt.MultipleLocator(2))
     ax_.yaxis.set_major_locator(plt.FixedLocator([-4, 4]))

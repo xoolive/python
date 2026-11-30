@@ -35,8 +35,8 @@ ax.legend(
 )
 
 for tick in ax.xaxis.get_major_ticks() + ax.yaxis.get_major_ticks():
-    tick.label.set_fontsize(16)
-    tick.label.set_fontname("Ubuntu")
+    tick.label1.set_fontsize(16)
+    tick.label1.set_fontname("Ubuntu")
 
 fig.savefig("fig09_1.png", bbox_inches="tight")
 plt.show()
@@ -58,8 +58,8 @@ for tick in cbar.ax.get_ymajorticklabels():
     tick.set_fontname("Ubuntu")
 
 for tick in ax.xaxis.get_major_ticks() + ax.yaxis.get_major_ticks():
-    tick.label.set_fontsize(16)
-    tick.label.set_fontname("Ubuntu")
+    tick.label1.set_fontsize(16)
+    tick.label1.set_fontname("Ubuntu")
 
 fig.savefig("fig09_2.png", bbox_inches="tight")
 plt.show()

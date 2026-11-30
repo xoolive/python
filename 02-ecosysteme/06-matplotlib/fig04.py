@@ -22,8 +22,8 @@ ax5.set_title("gs[-1, -2]", **title_style)
 
 for ax_ in [ax1, ax2, ax3, ax4, ax5]:
     for tick in ax_.xaxis.get_major_ticks() + ax_.yaxis.get_major_ticks():
-        tick.label.set_fontsize(12)
-        tick.label.set_fontname("Ubuntu")
+        tick.label1.set_fontsize(12)
+        tick.label1.set_fontname("Ubuntu")
 
 fig.savefig("fig04.png", bbox_inches="tight")
 

@@ -72,8 +72,8 @@ for ax_ in [ax]:
     ax_.tick_params(pad=7)
 
     for tick in ax_.xaxis.get_major_ticks() + ax_.yaxis.get_major_ticks():
-        tick.label.set_fontsize(16)
-        tick.label.set_fontname("Ubuntu")
+        tick.label1.set_fontsize(16)
+        tick.label1.set_fontname("Ubuntu")
 
 fig.savefig("fig03.png", bbox_inches="tight")
 

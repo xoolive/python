@@ -36,8 +36,8 @@ ax[1, 1].set_title("ax.boxplot(data)", **title_style)
 
 for ax_ in ax.ravel():
     for tick in ax_.xaxis.get_major_ticks() + ax_.yaxis.get_major_ticks():
-        tick.label.set_fontsize(14)
-        tick.label.set_fontname("Ubuntu")
+        tick.label1.set_fontsize(14)
+        tick.label1.set_fontname("Ubuntu")
 
 fig.subplots_adjust(hspace=0.3)
 fig.savefig("fig06.png", bbox_inches="tight")

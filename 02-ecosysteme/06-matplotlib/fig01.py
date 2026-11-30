@@ -17,8 +17,8 @@ ax.set_xlabel("ax.set_xlabel(txt)", labelpad=5, fontname="Ubuntu", fontsize=16)
 ax.set_ylabel("ax.set_ylabel(txt)", fontname="Ubuntu", fontsize=16)
 
 for tick in ax.xaxis.get_major_ticks() + ax.yaxis.get_major_ticks():
-    tick.label.set_fontsize(14)
-    tick.label.set_fontname("Ubuntu")
+    tick.label1.set_fontsize(14)
+    tick.label1.set_fontname("Ubuntu")
 
 fig.suptitle("fig.suptitle(txt)", fontname="Ubuntu", fontsize=18)
 fig.savefig("fig01.png", bbox_inches="tight")

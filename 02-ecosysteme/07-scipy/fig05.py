@@ -93,8 +93,8 @@ ax2.set_title("Mesures maximales de la force du vent par jour", **style)
 
 for ax_ in [ax1, ax2]:
     for tick in ax_.xaxis.get_major_ticks() + ax_.yaxis.get_major_ticks():
-        tick.label.set_fontsize(16)
-        tick.label.set_fontname("Ubuntu")
+        tick.label1.set_fontsize(16)
+        tick.label1.set_fontname("Ubuntu")
 
     for s in ax_.spines.values():
         s.set_linewidth(1.5)
