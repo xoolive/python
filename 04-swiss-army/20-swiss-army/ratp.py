@@ -1,5 +1,5 @@
 from pdfminer.high_level import extract_pages
-from pdfminer.layout import LTChar, LTCurve, LTFigure, LTTextContainer
+from pdfminer.layout import LTChar, LTCurve, LTFigure, LTTextContainer, LTTextLine
 
 texte_extrait: list[str] = list()
 fonts: set[str] = set()
@@ -11,11 +11,12 @@ def process(element) -> None:
         for part in element:
             process(part)  # récursion
     elif isinstance(element, LTTextContainer):
-        for text_line in element:
-            texte_extrait.append(text_line.get_text().strip())
-            for char in text_line:
-                if isinstance(char, LTChar):
-                    fonts.add(char.fontname)
+        if isinstance(element, LTTextLine):
+            texte_extrait.append(element.get_text().strip())
+        for child in element:
+            process(child)
+    elif isinstance(element, LTChar):
+        fonts.add(element.fontname)
     elif isinstance(element, LTCurve):
         curve_colors.add(element.stroking_color)
 
