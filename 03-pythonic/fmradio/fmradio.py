@@ -54,7 +54,7 @@ class Sample:
                 self.fm_bandwidth / 2,
             ],
             [1, 0],
-            Hz=self.fm_bandwidth,
+            fs=self.fm_bandwidth,
         )
         return Sample(lfilter(coefficients, 1.0, self.array))
 
