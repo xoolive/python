@@ -94,6 +94,7 @@ def animate(i, line1, line2):
 
 
 frames = 180
+pbar = tqdm(total=frames)
 anim = animation.FuncAnimation(
     fig,
     animate,
@@ -103,8 +104,9 @@ anim = animation.FuncAnimation(
     fargs=[line1, line2],
 )
 
-pbar = tqdm(total=frames)
 anim.save("fig18.mp4")
+pbar.close()
 
 pbar = tqdm(total=frames)
 anim.save("fig18.gif", writer="imagemagick", fps=100)
+pbar.close()
