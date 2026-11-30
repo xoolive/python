@@ -46,8 +46,8 @@ class OneOf(Validator):
 
 
 class AgeMin(Validator):
-    def __init__(self, value=None):
-        self.age_min = pd.Timedelta(value)
+    def __init__(self, years: int):
+        self.age_min = pd.DateOffset(years=years)
 
     def validate(self, value):
         msg = "{date} doit être antérieur à {reference:%Y}"
@@ -60,7 +60,7 @@ class PersonneMajeure:
 
     nom = String(istitle=True)
     genre = OneOf("M", "F")
-    date_naissance = AgeMin("18y")
+    date_naissance = AgeMin(18)
 
     def __init__(self, nom, genre, date_naissance):
         self.nom = nom
