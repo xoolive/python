@@ -221,7 +221,7 @@ def update(tmax):
     for i, ((_x, _y), _city, _color) in enumerate(zip(res, villes, colors)):
         t = np.array([t[i, :] for t in track])
         p[i].set_data(t[:tmax, 0], t[:tmax, 1])
-        s[i].set_data(t[tmax - 1, 0], t[tmax - 1, 1])
+        s[i].set_data([t[tmax - 1, 0]], [t[tmax - 1, 1]])
         a[i].set_position((t[tmax - 1, 0], t[tmax - 1, 1]))
     return (*p, *s, *a)
 

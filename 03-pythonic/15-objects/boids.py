@@ -163,7 +163,7 @@ class Simulation:
         self.boids = list(boid.interaction(self.boids) for boid in self.boids)
 
         for p, boid in zip(self.artists, self.boids):
-            p.set_data(*boid.x)
+            p.set_data([boid.x[0]], [boid.x[1]])
             p.set_marker(rotate_marker(boid_shape, boid.direction))
 
         return self.artists
