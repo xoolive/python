@@ -25,8 +25,10 @@ class Tortue:
     positions: List[np.ndarray] = field(
         default_factory=lambda: [[np.array([0, 0], dtype=float)]]
     )
-    orientation: np.ndarray = np.array([[0], [1]], dtype="float")
-    pile: deque = field(default=deque())
+    orientation: np.ndarray = field(
+        default_factory=lambda: np.array([[0], [1]], dtype="float")
+    )
+    pile: deque = field(default_factory=deque)
 
 
 # Définition des règles de réécriture
