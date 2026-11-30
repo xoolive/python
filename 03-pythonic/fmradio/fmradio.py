@@ -103,7 +103,7 @@ async def file_streaming(
             if len(buffer) < 2 * blocksize:
                 interrupt = True
 
-            iqdata = np.frombuffer(buffer, dtype=np.uint8)
+            iqdata = np.frombuffer(buffer, dtype=np.uint8).astype(float)
             iqdata = (2 * iqdata - 255) / 256.0
             samples = iqdata.view(complex)
 
