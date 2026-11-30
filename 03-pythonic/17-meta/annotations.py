@@ -1,5 +1,6 @@
 import logging
 from abc import ABC, abstractmethod
+from inspect import get_annotations
 
 
 class Validator(ABC):
@@ -31,12 +32,15 @@ class VariableVerifier(Validator):
 class ValidateAnnotationsMeta(type):
     def __new__(cls, name, bases, attr_dict):  # ②
 
-        if annotations := attr_dict.get("__annotations__"):
-            for key, value in annotations.items():
-                # value est ici le type passé dans l'annotation
-                attr_dict[key] = VariableVerifier(value)  # ③
+        new_class = super().__new__(cls, name, bases, attr_dict)
+        # Depuis Python 3.14, les annotations sont évaluées à la demande.
+        for key, value in get_annotations(new_class, eval_str=True).items():
+            validator = VariableVerifier(value)  # ③
+            setattr(new_class, key, validator)
+            # Les descripteurs sont ajoutés après la création de la classe.
+            validator.__set_name__(new_class, key)
 
-        return super().__new__(cls, name, bases, attr_dict)  # ④
+        return new_class  # ④
 
 
 class Exemple(metaclass=ValidateAnnotationsMeta):  # ⑤
