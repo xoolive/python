@@ -16,7 +16,7 @@ scale = 1.0
 
 # Perform the counter clockwise rotation holding at the center 45 degrees
 M = cv2.getRotationMatrix2D(center, 45, scale)
-rotated45 = cv2.warpAffine(img, M, (h, w))
+rotated45 = cv2.warpAffine(img, M, (w, h))
 
 plt.imshow(cv2.cvtColor(rotated45, cv2.COLOR_BGR2RGB))
 plt.show()
