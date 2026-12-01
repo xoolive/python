@@ -38,7 +38,7 @@ plt.show()
 
 # -- Edges --
 
-edges = cv2.Canny(img, 100, 100, True)
+edges = cv2.Canny(img, 100, 100)
 
 plt.imshow(cv2.cvtColor(255 - edges, cv2.COLOR_BGR2RGB))
 plt.show()
