@@ -15,7 +15,7 @@ def pgcd(a, b):
 
     a, b = int(a), int(b)
 
-    if a < 0 or b < 0:
+    if a <= 0 or b <= 0:
         raise ValueError("Les deux entiers doivent être positifs")
 
     while a != b:
