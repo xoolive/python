@@ -163,7 +163,7 @@ async def read_and_play(
         global interrupt
         interrupt = True
 
-    loop = asyncio.get_event_loop()
+    loop = asyncio.get_running_loop()
     loop.add_signal_handler(signal.SIGINT, switch_interrupt)
 
     audioqueue: asyncio.Queue[np.ndarray] = asyncio.Queue()
