@@ -1,10 +1,12 @@
+from pathlib import Path
 from typing import Iterator
 
 import matplotlib.pyplot as plt
 import pandas as pd
 from cartes.crs import Lambert93, PlateCarree
 
-df = pd.read_csv("./data/tour_de_france.csv.gz", parse_dates=["timestamp"])
+data_dir = Path(__file__).resolve().parents[2] / "data"
+df = pd.read_csv(data_dir / "tour_de_france.csv.gz", parse_dates=["timestamp"])
 
 
 class Trajectoire:

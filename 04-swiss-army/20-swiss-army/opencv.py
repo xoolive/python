@@ -1,7 +1,10 @@
+from pathlib import Path
+
 import cv2
 import matplotlib.pyplot as plt
 
-img = cv2.imread("amsterdam.jpg", cv2.IMREAD_COLOR)
+data_dir = Path(__file__).resolve().parents[2] / "data"
+img = cv2.imread(str(data_dir / "amsterdam.jpg"), cv2.IMREAD_COLOR)
 print(f"{img.shape = }")
 
 plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))

@@ -1,4 +1,5 @@
 from collections import defaultdict
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -48,7 +49,8 @@ villes = [
 ]
 n = len(villes)  # 32
 
-distances = np.load("../data/distances.npy")
+data_dir = Path(__file__).resolve().parents[2] / "data"
+distances = np.load(data_dir / "distances.npy")
 distances /= la.norm(distances)
 
 # -- Fonction d'optimisation et son gradient --

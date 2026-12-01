@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from pdfminer.high_level import extract_pages
 from pdfminer.layout import LTChar, LTCurve, LTFigure, LTTextContainer, LTTextLine
 
@@ -21,7 +23,8 @@ def process(element) -> None:
         curve_colors.add(element.stroking_color)
 
 
-for page_layout in extract_pages("Plan-Metro.1607863858.pdf"):
+data_dir = Path(__file__).resolve().parents[2] / "data"
+for page_layout in extract_pages(data_dir / "Plan-Metro.1607863858.pdf"):
     for i, element in enumerate(page_layout):
         process(element)
 
